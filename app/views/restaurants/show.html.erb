@@ -1,2 +1,42 @@
-<h1>Restaurants#show</h1>
-<p>Find me in app/views/restaurants/show.html.erb</p>
+<h1 class="mb-3"><%= @restaurant.name %></h1>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-4 mb-4">
+      <p><strong>Description:</strong> <%= @restaurant.description %></p>
+      <p><strong>Address:</strong> <%= @restaurant.address %></p>
+      <p><strong>City:</strong> <%= @restaurant.city %></p>
+      <p><strong>Phone:</strong> <%= @restaurant.phone %></p>
+      <p><strong>Price Range:</strong> <%= @restaurant.price_range %></p>
+      <p><strong>Rating:</strong> <%= @restaurant.rating %></p>
+      <p>
+        <strong>Category:</strong>
+        <%= link_to @restaurant.category.name, category_path(@restaurant.category) %>
+      </p>
+
+      <p>
+        <strong>Website:</strong>
+        <% if @restaurant.website.present? %>
+          <%= link_to @restaurant.website, @restaurant.website, target: "_blank", rel: "noopener" %>
+        <% else %>
+          Website not available
+        <% end %>
+      </p>
+
+      <p>
+        <strong>Features:</strong>
+        <% if @restaurant.features.any? %>
+          <% @restaurant.features.each do |feature| %>
+            <span class="badge bg-secondary me-1">
+              <%= link_to feature.name, feature_path(feature), class: "text-white text-decoration-none" %>
+            </span>
+          <% end %>
+        <% else %>
+          No features listed
+        <% end %>
+      </p>
+    </div>
+
+    <%= link_to "Back to Restaurants", restaurants_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>
