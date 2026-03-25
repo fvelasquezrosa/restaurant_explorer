@@ -1,2 +1,30 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="row">
+  <div class="col-md-8">
+    <h1 class="mb-3">Welcome to Restaurant Explorer</h1>
+    <p class="lead">
+      Browse restaurants, explore categories, view features, and search through our restaurant database.
+    </p>
+    <%= link_to "Browse Restaurants", restaurants_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h3><%= @restaurant_count %></h3>
+      <p class="mb-0">Restaurants</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h3><%= @category_count %></h3>
+      <p class="mb-0">Categories</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h3><%= @feature_count %></h3>
+      <p class="mb-0">Features</p>
+    </div>
+  </div>
+</div>

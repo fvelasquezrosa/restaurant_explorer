@@ -1,2 +1,24 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<h1 class="mb-3">About Restaurant Explorer</h1>
+
+<p>
+  Restaurant Explorer is a Ruby on Rails project built to collect, store, and present restaurant-related data.
+</p>
+
+<h2 class="mt-4">Data Sources</h2>
+<ul>
+  <li>Categories imported from a CSV file</li>
+  <li>Features imported from a CSV file</li>
+  <li>Restaurant records generated with Faker in the seed script</li>
+</ul>
+
+<h2 class="mt-4">Database Structure</h2>
+<ul>
+  <li>A category has many restaurants</li>
+  <li>A restaurant belongs to one category</li>
+  <li>A restaurant has many features through a join table</li>
+</ul>
+
+<h2 class="mt-4">Project Purpose</h2>
+<p>
+  This application demonstrates database design, Active Record associations, seed data import, searching, filtering, pagination, and multi-page navigation in Rails.
+</p>
